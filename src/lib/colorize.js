@@ -1,4 +1,5 @@
 import is from '@magic/types'
+
 import paint from './paint.js'
 import stringify from './stringify.js'
 

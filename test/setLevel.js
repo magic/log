@@ -1,4 +1,5 @@
 import { is } from '@magic/test'
+
 import log from '../src/index.js'
 
 const isProd = () => process.env.NODE_ENV === 'production'

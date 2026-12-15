@@ -1,4 +1,5 @@
 import { is } from '@magic/test'
+
 import paint, { codes } from '../../src/lib/paint.js'
 
 export default [

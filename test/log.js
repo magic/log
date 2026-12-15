@@ -1,4 +1,5 @@
 import { is, mock } from '@magic/test'
+
 import log from '../src/index.js'
 
 const beforeAll = () => {
