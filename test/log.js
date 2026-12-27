@@ -1,4 +1,4 @@
-import { is, mock } from '@magic/test'
+import { error, is, mock } from '@magic/test'
 
 import log from '../src/index.js'
 
@@ -47,6 +47,16 @@ const wrapStringError = () => {
   return logResult
 }
 
+const captureError = err => {
+  const spy = mock.spy(mock.log, 'error')
+  try {
+    const result = log.error(err, 'context')
+    return [result, ...spy.calls]
+  } finally {
+    spy.mockRestore()
+  }
+}
+
 const generateTime = async () => {
   const [s, ns] = log.hrtime()
   return log.hrtime([s, ns - 1000])
@@ -69,6 +79,48 @@ export default {
     { fn: () => log.error('testing'), expect: true, info: 'log.error always returns true' },
     { fn: wrapError, expect: true, info: 'log.error logs Error objects' },
     { fn: wrapStringError, expect: true, info: 'log.error logs string errors' },
+    {
+      fn: () => {
+        const err = error('missing file', 'read failed')
+        err.stack = 'missing file\nat read (file.js:1:2)'
+        return captureError(err)
+      },
+      expect: [
+        true,
+        [`${log.paint.red('[E_READ_FAILED] missing file')}\nat read (file.js:1:2)`, 'context'],
+      ],
+      info: 'log.error shows the @magic/error code and message once, followed by the stack',
+    },
+    {
+      fn: () => {
+        const err = error('retry', 'timeout')
+        err.stack = 'at request'
+        return captureError(err)
+      },
+      expect: [true, [`${log.paint.red('[E_TIMEOUT] retry')}\nat request`, 'context']],
+      info: 'log.error preserves the first frame when the stack has no message',
+    },
+    {
+      fn: () => {
+        const err = error('retry', 'timeout', 'W')
+        delete err.stack
+        return captureError(err)
+      },
+      expect: [true, [log.paint.red('[W_TIMEOUT] retry'), 'context']],
+      info: 'log.error respects custom codes when no stack is available',
+    },
+    {
+      fn: () => {
+        const err = Object.assign(new Error('missing file'), { code: 'ENOENT' })
+        err.stack = 'Error: missing file\nat read'
+        return captureError(err)
+      },
+      expect: [
+        true,
+        [log.paint.red('missing file'), '\nError: missing file\nat read\n', 'context'],
+      ],
+      info: 'log.error keeps the existing format for ordinary errors with a code',
+    },
 
     {
       fn: resetEnvAndLog('development', 'info', 'test'),

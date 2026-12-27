@@ -113,6 +113,24 @@ log.success = (title, ...msg) => log.info(paint('green', title), ...msg)
  */
 log.error = (error, ...msg) => {
   if (is.error(error)) {
+    // @magic/error adds a code, a type and a message alias to an Error.
+    if (
+      'code' in error &&
+      is.string(error.code) &&
+      'type' in error &&
+      is.string(error.type) &&
+      'msg' in error &&
+      error.msg === error.message
+    ) {
+      const title = paint('red', `[${error.code}] ${error.message}`)
+      const stack = error.stack || ''
+      const details =
+        stack === error.message || stack.startsWith(`${error.message}\n`)
+          ? stack.slice(error.message.length)
+          : stack && `\n${stack}`
+      console.error(title + details, ...msg)
+      return true
+    }
     console.error(paint('red', error.message), `\n${error.stack}\n`, ...msg)
     return true
   }

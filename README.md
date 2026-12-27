@@ -90,6 +90,16 @@ log.time('my-timer')
 log.timeEnd('my-timer')
 ```
 
+For errors created with `@magic/error`, `log.error` prints the code and message followed by the stack frames.
+
+```javascript
+import error from '@magic/error'
+
+log.error(error('missing file', 'read failed'))
+// [E_READ_FAILED] missing file
+// at ...
+```
+
 ### color / paint utilities
 
 The library exports `paint` and `colorize` for ANSI styling:
