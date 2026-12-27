@@ -45,7 +45,7 @@
     "lint": "lint"
   },
   "dependencies": {
-    "@magic/types": "0.1.43"
+    "@magic/types": "0.1.45"
   },
   "devDependencies": {
     "@magic-modules/git-badges": "0.0.12",
@@ -54,11 +54,11 @@
     "@magic-modules/pre": "0.0.12",
     "@magic-themes/docs": "0.0.15",
     "@magic/core": "0.0.166",
-    "@magic/format": "0.0.86",
-    "@magic/lint": "0.0.9",
-    "@magic/test": "0.3.66",
+    "@magic/format": "0.0.88",
+    "@magic/lint": "0.0.11",
+    "@magic/test": "0.3.73",
     "@types/node": "26.6.12",
-    "typescript": "npm:@typescript/typescript6"
+    "typescript": "7.1.2"
   },
   "engineStrict": true,
   "allowScripts": {
