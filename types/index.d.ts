@@ -1,4 +1,4 @@
-export default log
+import { paint } from './lib/index.js'
 export type LogFunction = (...msg: unknown[]) => void
 export type LogMethods = {
   levels: string[]
@@ -54,5 +54,6 @@ export type Log = LogFunction & LogMethods
 /**
  * @type {Log}
  */
-export const log: Log
-import { paint } from './lib/index.js'
+declare const log: Log
+export { log }
+export default log
