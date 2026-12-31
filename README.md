@@ -234,7 +234,7 @@ Smart spacing: if `pre` ends with `"` or `'`, no space added before time. If `po
 
 ## changelog
 
-### unreleased
+### 0.1.29
 
 - **new feature: server logging** — `log.server` namespace merged in from
   `grundstein/commons`: `log.server.request` / `log.server.requestHttp2` for
@@ -243,6 +243,7 @@ Smart spacing: if `pre` ends with `"` or `'`, no space added before time. If `po
   `log.server.warn` and `log.server.error` json log line helpers.
   Helper libs `getCurrentDate` and `getRequestDuration` are exported from
   `src/lib` as well.
+- update dependencies
 
 ### 0.1.28
 
