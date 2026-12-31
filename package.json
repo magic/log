@@ -54,9 +54,9 @@
     "@magic-modules/pre": "0.0.12",
     "@magic-themes/docs": "0.0.15",
     "@magic/core": "0.0.166",
-    "@magic/format": "0.0.88",
-    "@magic/lint": "0.0.11",
-    "@magic/test": "0.3.73",
+    "@magic/format": "0.0.90",
+    "@magic/lint": "0.0.12",
+    "@magic/test": "0.3.77",
     "@types/node": "26.6.12",
     "typescript": "7.1.2"
   },
