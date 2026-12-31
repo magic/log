@@ -1,3 +1,8 @@
 export { paint } from './paint.js'
 export { colorize } from './colorize.js'
 export { stringify } from './stringify.js'
+export { cleanIpAddress } from './cleanIpAddress.js'
+export { getClientIp } from './getClientIp.js'
+export { getCurrentDate } from './getCurrentDate.js'
+export { getRequestDuration } from './getRequestDuration.js'
+export { server } from './serverLog.js'

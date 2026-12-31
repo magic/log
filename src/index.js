@@ -1,6 +1,6 @@
 import is from '@magic/types'
 
-import { paint } from './lib/index.js'
+import { paint, server } from './lib/index.js'
 
 /**
  * @typedef {(...msg: unknown[]) => void} LogFunction
@@ -25,6 +25,7 @@ import { paint } from './lib/index.js'
  * @property {(label: string, doLog?: boolean) => boolean} timeEnd
  * @property {(hrtime?: [number, number] | undefined) => [number, number]} hrtime
  * @property {(startTime: [number, number], oldPre?: string | object, oldPost?: string, doLog?: boolean) => string} timeTaken
+ * @property {import('./lib/serverLog.js').ServerLogMethods} server
  */
 
 /**
@@ -238,6 +239,9 @@ log.timeTaken = (startTime, oldPre = '', oldPost = '', doLog = true) => {
 }
 
 log.log = log
+
+log.server = server
+
 export { log }
 
 export default log

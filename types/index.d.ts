@@ -23,6 +23,7 @@ export type LogMethods = {
     oldPost?: string,
     doLog?: boolean,
   ) => string
+  server: import('./lib/serverLog.js').ServerLogMethods
 }
 export type Log = LogFunction & LogMethods
 /**
@@ -47,6 +48,7 @@ export type Log = LogFunction & LogMethods
  * @property {(label: string, doLog?: boolean) => boolean} timeEnd
  * @property {(hrtime?: [number, number] | undefined) => [number, number]} hrtime
  * @property {(startTime: [number, number], oldPre?: string | object, oldPost?: string, doLog?: boolean) => string} timeTaken
+ * @property {import('./lib/serverLog.js').ServerLogMethods} server
  */
 /**
  * @typedef {LogFunction & LogMethods} Log

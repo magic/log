@@ -27,6 +27,13 @@ const spec = {
   timeEnd: 'fn',
   hrtime: 'fn',
   timeTaken: 'fn',
+  server: {
+    request: 'fn',
+    requestHttp2: 'fn',
+    info: 'fn',
+    error: 'fn',
+    warn: 'fn',
+  },
 }
 
 export default version(/** @type {any} */ (lib), spec)
