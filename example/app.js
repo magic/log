@@ -27,6 +27,25 @@ export const state = {
         { to: '-error', text: 'log.error' },
         { to: '-warn', text: 'log.warn' },
         { to: '-annotate', text: 'log.annotate' },
+        { to: '-hrtime', text: 'log.hrtime' },
+        { to: '-timeTaken', text: 'log.timeTaken' },
+      ],
+    },
+    {
+      to: '/#server-logging',
+      text: 'server logging',
+      items: [
+        { to: '-request', text: 'log.server.request' },
+        { to: '-requesthttp2', text: 'log.server.requestHttp2' },
+        { to: '-messages', text: 'json log lines' },
+      ],
+    },
+    {
+      to: '/#color-utilities',
+      text: 'color utilities',
+      items: [
+        { to: '-paint', text: 'paint' },
+        { to: '-colorize', text: 'colorize' },
       ],
     },
     { to: '/#source', text: 'source' },

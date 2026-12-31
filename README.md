@@ -90,21 +90,73 @@ log.time('my-timer')
 log.timeEnd('my-timer')
 ```
 
+### server logging
+
+`log.server` emits single-line json log lines, meant for http/http2 servers and
+background services. Request logging derives the client ip (obscured by
+default), the request path, the status code and the request duration.
+
+```javascript
+// http1 request handler:
+log.server.request(req, res, { time: process.hrtime() })
+
+// http2 (stream + headers instead of res):
+log.server.request(stream, headers, { time: process.hrtime(), code: 200 })
+
+// or call the http2 variant directly:
+log.server.requestHttp2(stream, headers, { time: process.hrtime() })
+
+// json log lines for messages:
+log.server.info('server started on port 3000')
+log.server.warn('slow query took 2s')
+log.server.error('db connection lost')
+```
+
+A request log line looks like this:
+
+```json
+{
+  "code": "200",
+  "date": "2026/01/02",
+  "time": "12:00:00:000",
+  "duration": "1.2ms",
+  "type": "request",
+  "path": "/",
+  "ip": "123.45.xxx"
+}
+```
+
+Options for `log.server.request` / `log.server.requestHttp2`:
+
+- `time` (required): high-resolution start time from `process.hrtime()`
+- `type`: log line type, defaults to `'request'`
+- `code`: status code for http2 streams, defaults to `200`
+- `getFullIp`: log the full client ip instead of an obscured one, defaults to `false`
+
+Client ips are detected from proxy headers (`x-forwarded-for`, `cf-connecting-ip`,
+etc.), the request socket, or serverless-style request info. IPv4 addresses
+have their last octet replaced with `xxx`, IPv6 addresses their last segment
+with `xxxx`, unless `getFullIp: true` is passed.
+
+The underlying helpers are exported from `src/lib` as well:
+`getClientIp`, `cleanIpAddress`, `getCurrentDate`, `getRequestDuration`.
+
 ### color / paint utilities
 
 The library exports `paint` and `colorize` for ANSI styling:
 
 ```javascript
-import { paint, colorize } from '@magic/log/lib'
+import { paint, colorize } from '@magic/log/src/lib'
 
 // paint: simple ANSI wrapper
 paint('red', 'error message')
 paint.red('error message')
-paint.bold.green('success')
+paint.bold('bold text')
 
-// colorize: chain colors with automatic detection
+// colorize: combine colors with automatic detection
+// (each color applies to the argument following it)
 colorize('green', 'success', 'red', 'error')
-colorize(['bold', 'green', 'success message'])
+colorize(['green', 'success message'])
 ```
 
 Available styles (via `paint.codes`):
@@ -137,6 +189,18 @@ Available styles (via `paint.codes`):
 | `timeEnd(label, doLog?)`                | `(label: string, doLog?: boolean) => boolean`                                               | console.timeEnd wrapper                   |
 | `hrtime(start?)`                        | `(start?: [number, number]) => [number, number]`                                            | process.hrtime wrapper                    |
 | `timeTaken(start, pre?, post?, doLog?)` | `(start: [number, number], pre?: string\|object, post?: string, doLog?: boolean) => string` | format elapsed time                       |
+| `server`                                | `ServerLogMethods`                                                                          | json-line server request/message logging  |
+
+### log.server
+
+| method                                | signature                                                                         | description                                  |
+| ------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------- |
+| `request(reqOrStream, res, opts)`     | `({ url, headers, socket }, { statusCode }, { time, type?, getFullIp? }) => void` | log an http1 request                         |
+| `request(stream, headers, opts)`      | `(stream, headers, { time, type?, code? }) => void`                               | log an http2 request (auto-detected)         |
+| `requestHttp2(stream, headers, opts)` | `(stream, headers, { time, type?, code? }) => void`                               | log an http2 request directly                |
+| `info(...msgs)`                       | `(...msgs: string[]) => void`                                                     | log `{ "type": "info", ..., "msg": "..." }`  |
+| `warn(...msgs)`                       | `(...msgs: string[]) => void`                                                     | log `{ "type": "warn", ..., "msg": "..." }`  |
+| `error(...msgs)`                      | `(...msgs: string[]) => void`                                                     | log `{ "type": "error", ..., "msg": "..." }` |
 
 ### log.setLevel(lvl?, env?)
 
@@ -169,6 +233,16 @@ Smart spacing: if `pre` ends with `"` or `'`, no space added before time. If `po
 ---
 
 ## changelog
+
+### unreleased
+
+- **new feature: server logging** — `log.server` namespace merged in from
+  `grundstein/commons`: `log.server.request` / `log.server.requestHttp2` for
+  json-line http/http2 request logging (with client ip detection and
+  obscuring via `getClientIp` / `cleanIpAddress`), plus `log.server.info`,
+  `log.server.warn` and `log.server.error` json log line helpers.
+  Helper libs `getCurrentDate` and `getRequestDuration` are exported from
+  `src/lib` as well.
 
 ### 0.1.28
 
